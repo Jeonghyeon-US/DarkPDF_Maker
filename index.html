@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app.title">📄 DarkPDF Maker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    
+    <!-- pdf-lib -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <button class="language-btn" id="languageBtn" data-i18n-title="language.switch">
+                <span class="language-icon">🌐</span>
+                <span class="language-text" id="languageText" data-i18n="language.english">English</span>
+            </button>
+            <div class="language-dropdown" id="languageDropdown" style="display: none;">
+                <button class="language-option" data-lang="en">
+                    <span class="flag">🇺🇸</span>
+                    <span data-i18n="language.english">English</span>
+                </button>
+                <button class="language-option" data-lang="ko">
+                    <span class="flag">🇰🇷</span>
+                    <span data-i18n="language.korean">한국어</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 헤더 -->
+        <header class="header">
+            <h1 data-i18n="app.title">📄 DarkPDF Maker</h1>
+            <p data-i18n="app.subtitle">Easily convert scanned PDFs to dark mode</p>
+        </header>
+
+        <!-- 메인 컨텐츠 -->
+        <main class="main-content">
+            <!-- 파일 업로드 영역 -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h3 data-i18n="upload.title">Drag and drop your PDF file here or click</h3>
+                    <p data-i18n="upload.subtitle">Supported format: PDF (max 50MB)</p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                    <button class="upload-btn" id="uploadBtn" data-i18n="upload.button">Select File</button>
+                </div>
+            </section>
+
+            <!-- 진행 상황 -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText" data-i18n="progress.processing">Processing...</div>
+                </div>
+            </section>
+
+            <!-- 처리 상태 -->
+            <section class="status-section" id="statusSection" style="display: none;">
+                <div class="status-card">
+                    <div class="status-icon" id="statusIcon">⏳</div>
+                    <div class="status-message" id="statusMessage" data-i18n="status.waiting">Waiting...</div>
+                </div>
+            </section>
+
+            <!-- 미리보기 및 결과 -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <h3 data-i18n="preview.title">Conversion Preview</h3>
+                <div class="preview-container">
+                    <div class="preview-before">
+                        <h4 data-i18n="preview.original">Original</h4>
+                        <div class="preview-frame" id="previewBefore"></div>
+                    </div>
+                    <div class="preview-arrow">→</div>
+                    <div class="preview-after">
+                        <h4 data-i18n="preview.darkmode">Dark Mode</h4>
+                        <div class="preview-frame" id="previewAfter"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 다운로드 영역 -->
+            <section class="download-section" id="downloadSection" style="display: none;">
+                <div class="download-card">
+                    <div class="download-info">
+                        <div class="download-icon">✅</div>
+                        <div class="download-text">
+                            <h3 data-i18n="download.title">Conversion Complete!</h3>
+                            <p data-i18n="download.subtitle">Your dark mode PDF is ready.</p>
+                        </div>
+                    </div>
+                    <button class="download-btn" id="downloadBtn" data-i18n="download.button">
+                        📥 Download Dark Mode PDF
+                    </button>
+                    <button class="reset-btn" id="resetBtn" data-i18n="download.reset">Convert New File</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <p data-i18n="footer.title">DarkPDF Maker - Dark Mode Converter for Scanned PDFs</p>
+            <p data-i18n="footer.subtitle">Processed securely in your web browser (files are not uploaded to servers)</p>
+        </footer>
+    </div>
+
+    <!-- 로딩 오버레이 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" data-i18n="loading.text">Processing PDF...</div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script src="scripts/i18n.js"></script>
+    <script src="scripts/imageProcessor.js"></script>
+    <script src="scripts/pdfProcessor.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
